@@ -64,6 +64,8 @@ Assuming environment is already sourced.
 build -a ARM -p YahalloPkg/YahalloPkg.dsc -t GCC5 -b DEBUG
 # Example AARCH64, Clang and Release config
 build -a ARM -p Lumia950XLPkg/Lumia950XL.dsc -t CLANG38 -b RELEASE
+# Example AARCH64, Clang, Release and Multithread build config
+build -a ARM -p Lumia950XLPkg/Lumia950XL.dsc -t CLANG38 -b RELEASE -n 0
 ```
 
 You will find the build artifacts at the directory specified by the manifest, likely the `Build` directory.
