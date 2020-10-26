@@ -9,7 +9,11 @@ Using 32bit ARM with hardware float point support needs a EDK2 BaseTools patch, 
 ## A bit extra note for Clang
 Clang is stricter with your language style. Be prepared for more warnings. Also, if the linker reports errors, this is likely because Clang cannot find the proper linker to utilize. Invoke the command with `strace` to find what it needs and make a symbolic link if needed.
 
+## Export prefixes
+
 Export required prefixes to your environment for convenience. Although here it said `CLANG38` and `GCC5`, the version doesn't necessarily have to match and therefore it can be higher. For instance, I am using GCC 8 and Clang 11.
+
+Clang prefix is only used for binutils, since Clang is supports cross-compile by design.
 
 ```
 # set for EDK2
