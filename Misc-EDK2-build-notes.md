@@ -1,7 +1,10 @@
 # OS and tools
 Use Linux (or WSL2) to save you some time. While doing such with macOS is completely feasible, either patching build definition to make XCode working or bootstrapping GCC toolchains will take a while. Working with Windows is technically possible but not recommended (my personal opinion.)
 
-Assuming Ubuntu 18.04, install `gcc-aarch64-linux-gnu` toolchain for AArch64. Install `gcc-arm-none-eabi` or `gcc-arm-linux-gnueabihf` for ARM (32-bit). Linaro's pre-built toolchains are also acceptable. Clang 11 is also okay (still needs aarch64 binutils.) Additional dependencies such as `bison flex libuuid-dev` and standard build tools (I just use `build-essential`) are also required. This should be similar for other distributions.
+Assuming amd64/x64 host machine and Ubuntu 18.04, install `gcc-aarch64-linux-gnu` toolchain for AArch64. Install `gcc-arm-none-eabi` or `gcc-arm-linux-gnueabihf` for ARM (32-bit). Linaro's pre-built toolchains are also acceptable. Clang 11 is also okay (still needs aarch64 binutils.) Additional dependencies such as `bison flex libuuid-dev` and standard build tools (I just use `build-essential`) are also required. This should be similar for other distributions.
+
+## Building for amd64/x64
+Just go ahead and everything will be fine.
 
 ## A bit extra note for ARM (32-bit)
 Using 32bit ARM with hardware float point support needs a EDK2 BaseTools patch, see the main repo of Yahallo (this one) for details.
