@@ -1,7 +1,13 @@
 # OS and tools
 Use Linux (or WSL2) to save you some time. While doing such with macOS is completely feasible, either patching build definition to make XCode working or bootstrapping GCC toolchains will take a while. Working with Windows is technically possible but not recommended (my personal opinion.)
 
-Assuming Ubuntu 18.04, install `gcc-aarch64-linux-gnu` toolchain. Linaro's pre-built toolchains are also acceptable. Clang 11 is also okay (still needs aarch64 binutils.) Additional dependencies such as `bison flex libuuid-dev` and standard build tools (I just use `build-essential`) are also required. This should be similar for other distributions.
+Assuming Ubuntu 18.04, install `gcc-aarch64-linux-gnu` toolchain for AArch64. Install `gcc-arm-none-eabi` or `gcc-arm-linux-gnueabihf` for ARM (32-bit). Linaro's pre-built toolchains are also acceptable. Clang 11 is also okay (still needs aarch64 binutils.) Additional dependencies such as `bison flex libuuid-dev` and standard build tools (I just use `build-essential`) are also required. This should be similar for other distributions.
+
+## A bit extra note for ARM (32-bit)
+Using 32bit ARM with hardware float point support needs a EDK2 BaseTools patch, see the main repo of Yahallo (this one) for details.
+
+## A bit extra note for Clang
+Clang is stricter with your language style. Be prepared for more warnings. Also, if the linker reports errors, this is likely because Clang cannot find the proper linker to utilize. Invoke the command with `strace` to find what it needs and make a symbolic link if needed.
 
 Export required prefixes to your environment for convenience. Although here it said `CLANG38` and `GCC5`, the version doesn't necessarily have to match and therefore it can be higher. For instance, I am using GCC 8 and Clang 11.
 
